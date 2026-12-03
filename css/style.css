@@ -1,0 +1,131 @@
+/* ==========================================================================
+   ESTILOS PERSONALIZADOS - PETSHOP DA ANA (FASE 2)
+   ========================================================================== */
+
+:root {
+    --cor-primaria: #198754;       /* Verde esmeralda acolhedor */
+    --cor-primaria-escura: #146c43;
+    --cor-secundaria: #fd7e14;     /* Laranja destaque */
+    --cor-fundo: #f8f9fa;
+    --cor-texto: #212529;
+}
+
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+/* Acessibilidade: Link de salto para navegação por teclado */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--cor-secundaria);
+    color: #fff;
+    padding: 8px 16px;
+    z-index: 1050;
+    font-weight: bold;
+    text-decoration: none;
+    transition: top 0.2s;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* Cabeçalho e Navegação */
+.navbar-brand {
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.banner-status {
+    background-color: #e9ecef;
+    font-size: 0.9rem;
+    border-bottom: 1px solid #dee2e6;
+}
+
+/* Carrossel da Página Inicial */
+.carousel-item img {
+    height: 400px;
+    object-fit: cover;
+    filter: brightness(0.65);
+}
+
+.carousel-caption {
+    background: rgba(0, 0, 0, 0.55);
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+
+/* Cards de Produtos e Serviços */
+.card-pet {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.card-pet:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+}
+
+.card-pet img {
+    height: 220px;
+    object-fit: cover;
+}
+
+/* Rodapé */
+footer {
+    background-color: #212529;
+    color: #f8f9fa;
+}
+
+footer h4, footer h5 {
+    color: #75b798;
+}
+
+/* ==========================================================================
+   MODO DE ALTO CONTRASTE (ACESSIBILIDADE VISUAL)
+   ========================================================================== */
+body.alto-contraste {
+    background-color: #000000 !important;
+    color: #ffff00 !important;
+}
+
+body.alto-contraste .bg-light,
+body.alto-contraste .bg-white,
+body.alto-contraste .card,
+body.alto-contraste .banner-status,
+body.alto-contraste .form-control,
+body.alto-contraste .form-select {
+    background-color: #000000 !important;
+    color: #ffff00 !important;
+    border: 1px solid #ffff00 !important;
+}
+
+body.alto-contraste a,
+body.alto-contraste h1,
+body.alto-contraste h2,
+body.alto-contraste h3,
+body.alto-contraste h4,
+body.alto-contraste label {
+    color: #00ffff !important;
+}
+
+body.alto-contraste .btn-success,
+body.alto-contraste .btn-primary {
+    background-color: #ffff00 !important;
+    color: #000000 !important;
+    font-weight: bold;
+    border: 2px solid #ffffff !important;
+}
