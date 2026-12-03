@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetShop da Ana - Cadastro e Agendamento</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+    <div class="banner-status py-2">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center">
+            <div aria-live="polite">
+                <span id="relogio-tempo-real" class="text-capitalize fw-semibold"></span>
+                <span id="status-funcionamento" class="badge bg-secondary ms-2">Verificando horário...</span>
+            </div>
+            <button id="btn-alto-contraste" type="button" class="btn btn-sm btn-outline-dark" aria-pressed="false">
+                Alto Contraste
+            </button>
+        </div>
+    </div>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm" aria-label="Menu Principal">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">PETSHOP DA ANA</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNavegacao" aria-controls="menuNavegacao" aria-expanded="false" aria-label="Alternar navegação">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menuNavegacao">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+                        <li class="nav-item"><a class="nav-link" href="produtos.html">Produtos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="servicos.html">Serviços</a></li>
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="agendamento.html">Agendamento</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contato.html">Contatos</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="conteudo-principal" tabindex="-1" class="container my-5">
+        <h1 class="fw-bold text-success mb-2">CADASTRO E AGENDAMENTO DE SERVIÇOS</h1>
+        <p class="text-muted mb-4">Preencha os dados abaixo para cadastrar você, seu pet e reservar o horário desejado. Campos com <span class="text-danger">*</span> são obrigatórios.</p>
+
+        <form id="form-agendamento" class="bg-white p-4 rounded shadow-sm">
+            <!-- SEÇÃO 1: DADOS DO CLIENTE -->
+            <fieldset class="mb-4">
+                <legend class="h5 fw-bold text-success border-bottom pb-2">1. Dados de Identificação do Cliente</legend>
+                <div class="row g-3 mt-1">
+                    <div class="col-md-6">
+                        <label for="nome-cliente" class="form-label">Nome Completo <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="nome-cliente" placeholder="Ex.: Maria Silva Santos" required>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="cpf" class="form-label">CPF <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="cpf" placeholder="000.000.000-00" maxlength="14" required>
+                    </div>
+
+                    <div class="col-md-3">
+                        <span class="form-label d-block">Sexo <span class="text-danger">*</span></span>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="sexoCliente" id="sexo-fem" value="Feminino" required>
+                            <label class="form-check-label" for="sexo-fem">Feminino</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="sexoCliente" id="sexo-masc" value="Masculino">
+                            <label class="form-check-label" for="sexo-masc">Masculino</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="sexoCliente" id="sexo-outro" value="Outro">
+                            <label class="form-check-label" for="sexo-outro">Outro</label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="telefone" class="form-label">Telefone / WhatsApp <span class="text-danger">*</span></label>
+                        <input type="tel" class="form-control" id="telefone" placeholder="(51) 99999-9999" maxlength="15" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="email" class="form-label">E-mail <span class="text-danger">*</span></label>
+                        <input type="email" class="form-control" id="email" placeholder="cliente@exemplo.com" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="endereco" class="form-label">Endereço Completo <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="endereco" placeholder="Rua, número, bairro - Porto Alegre/RS" required>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- SEÇÃO 2: DADOS DO PET -->
+            <fieldset class="mb-4">
+                <legend class="h5 fw-bold text-success border-bottom pb-2">2. Dados de Identificação do Pet</legend>
+                <div class="row g-3 mt-1">
+                    <div class="col-md-4">
+                        <label for="nome-pet" class="form-label">Nome do Pet <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="nome-pet" placeholder="Ex.: Thor, Luna, Mel" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="raca-pet" class="form-label">Espécie e Raça <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="raca-pet" placeholder="Ex.: Cachorro - Golden Retriever / Gato - SRD" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="idade-pet" class="form-label">Idade (em anos) <span class="text-danger">*</span></label>
+                        <input type="number" class="form-control" id="idade-pet" min="0" max="30" placeholder="Ex.: 3" required>
+                    </div>
+
+                    <div class="col-12">
+                        <span class="form-label d-block">Cuidados Especiais (Opcional):</span>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" name="cuidados" id="check-alergia" value="Possui alergia de pele">
+                            <label class="form-check-label" for="check-alergia">Possui alergia de pele</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" name="cuidados" id="check-idoso" value="Pet idoso / necessita manejo delicado">
+                            <label class="form-check-label" for="check-idoso">Pet idoso / manejo delicado</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" name="cuidados" id="check-agitado" value="Pet agitado com secador">
+                            <label class="form-check-label" for="check-agitado">Pet agitado com secador</label>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- SEÇÃO 3: SERVIÇO, MODALIDADE E CALENDÁRIO -->
+            <fieldset class="mb-4">
+                <legend class="h5 fw-bold text-success border-bottom pb-2">3. Escolha do Serviço e Agendamento</legend>
+                <div class="row g-3 mt-1">
+                    <div class="col-md-6">
+                        <span class="form-label d-block">Serviço Desejado <span class="text-danger">*</span></span>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="servico" id="servico-banho" value="Banho Completo (R$ 100,00)" required>
+                            <label class="form-check-label" for="servico-banho">Banho Completo — R$ 100,00</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="servico" id="servico-tosa" value="Tosa Higiênica e Estética (R$ 125,00)">
+                            <label class="form-check-label" for="servico-tosa">Tosa Higiênica e Estética — R$ 125,00</label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <span class="form-label d-block">Método de Atendimento <span class="text-danger">*</span></span>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="metodoAgendamento" id="metodo-telebusca" value="Tele-busca" required>
+                            <label class="form-check-label" for="metodo-telebusca">Tele-busca (buscamos e entregamos no endereço cadastrado)</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="metodoAgendamento" id="metodo-local" value="Entrega do pet no local">
+                            <label class="form-check-label" for="metodo-local">Entrega do pet no local (Av. João Pessoa - Porto Alegre)</label>
+                        </div>
+                        <div id="aviso-telebusca" class="alert alert-info py-2 px-3 mt-2 d-none" role="status">
+                            Nossa equipe entrará em contato via WhatsApp 30 minutos antes da busca no endereço informado.
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="data-agendamento" class="form-label">Data do Agendamento (Calendário) <span class="text-danger">*</span></label>
+                        <input type="date" class="form-control" id="data-agendamento" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="horario-agendamento" class="form-label">Horário Preferencial (07:00 às 20:00) <span class="text-danger">*</span></label>
+                        <input type="time" class="form-control" id="horario-agendamento" min="07:00" max="20:00" required>
+                    </div>
+                </div>
+            </fieldset>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-success btn-lg fw-bold">Confirmar Cadastro e Agendamento</button>
+                <button type="reset" class="btn btn-outline-secondary btn-lg">Limpar Campos</button>
+            </div>
+        </form>
+
+        <!-- Painel de Confirmação Dinâmico (JavaScript) -->
+        <div id="resultado-agendamento" class="alert alert-success mt-4 d-none" role="alert" tabindex="-1">
+            <h2 class="h4 alert-heading fw-bold">Agendamento Realizado com Sucesso!</h2>
+            <p>Confira abaixo o comprovante do seu agendamento no PetShop da Ana:</p>
+            <div id="detalhes-confirmacao" class="bg-white text-dark p-3 rounded border"></div>
+        </div>
+    </main>
+
+    <footer class="py-4 mt-5">
+        <div class="container">
+            <h3 class="h5 mb-3 border-bottom pb-2">ACESSO À INFORMAÇÃO</h3>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <h4 class="h6">CONTATOS E ENDEREÇO:</h4>
+                    <p class="mb-1">Telefone: +55 (51) 99999-9999</p>
+                    <p class="mb-1">Email: petshopdaana@pet.com</p>
+                    <p class="mb-0">Endereço: Av. João Pessoa - Farroupilha, Porto Alegre - RS</p>
+                </div>
+                <div class="col-md-4">
+                    <h4 class="h6">HORÁRIOS DE ATENDIMENTO:</h4>
+                    <p class="mb-1">Segunda a sábado</p>
+                    <p class="mb-0">07:00 horas às 21:00 horas</p>
+                </div>
+                <div class="col-md-4">
+                    <h4 class="h6">SITE COM INTUITO EDUCATIVO:</h4>
+                    <p class="mb-0">Desenvolvido por André Andrade</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
