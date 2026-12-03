@@ -3,72 +3,106 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PetShop da Ana</title>
+    <title>PetShop da Ana - Serviços</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+    <div class="banner-status py-2">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center">
+            <div aria-live="polite">
+                <span id="relogio-tempo-real" class="text-capitalize fw-semibold"></span>
+                <span id="status-funcionamento" class="badge bg-secondary ms-2">Verificando horário...</span>
+            </div>
+            <button id="btn-alto-contraste" type="button" class="btn btn-sm btn-outline-dark" aria-pressed="false">
+                Alto Contraste
+            </button>
+        </div>
+    </div>
+
     <header>
-        <h1>PETSHOP DA ANA</h1>
-        <p>Seja bem-vindo(a) ao site do Petshop da Ana</p>
-        <p>Nosso endereço: Av. João Pessoa - Farroupilha, Porto Alegre - RS</p>
-        <nav>
-            <p><strong>ACESSE:</strong></p> <a href="index.html">INICÍO</a> <a href="produtos.html">PRODUTOS</a> <a href="servicos.html">SERVIÇOS</a> <a href="contato.html">CONTATOS</a>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm" aria-label="Menu Principal">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">PETSHOP DA ANA</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNavegacao" aria-controls="menuNavegacao" aria-expanded="false" aria-label="Alternar navegação">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menuNavegacao">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+                        <li class="nav-item"><a class="nav-link" href="produtos.html">Produtos</a></li>
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="servicos.html">Serviços</a></li>
+                        <li class="nav-item"><a class="nav-link" href="agendamento.html">Agendamento</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contato.html">Contatos</a></li>
+                    </ul>
+                </div>
+            </div>
         </nav>
-        <hr>
     </header>
 
-    <main>
-        <section id="servicos.html">
-            <h2>SERVIÇOS:</h2>  
-            <ul>
-                <li><a href="#banho">Banho - Cachorro</a></li>
-                <li><a href="#tosa">Tosa - Cachorro e Gato</a></li>
-                <li><a href="#passeio">Passeio ao ar livre - Cachorro</a></li>
-            </ul>
+    <main id="conteudo-principal" tabindex="-1" class="container my-5">
+        <h1 class="fw-bold text-success mb-3">NOSSOS SERVIÇOS</h1>
+        <p class="text-muted mb-5">Oferecemos atendimento especializado com agendamento prévio na modalidade <strong>Tele-busca</strong> ou <strong>Entrega no Local</strong>.</p>
 
-            <section id="banho">
-                <h4>BANHO - EXCLUSIVO CACHORRO</h4>
-                <p><strong>Descrição:</strong> Banho completo para todos às raças de cachorro, desde os pequenos até os de porte grande.</p>
-                <p>VALOR:<strong>R$100.00</strong></p>
-                <p>TELE-BUSCA:<strong>SIM</strong></p>
-            </section>
+        <div class="row g-4">
+            <!-- Serviço 1: Banho -->
+            <div class="col-md-6" id="banho">
+                <div class="card card-pet h-100 shadow-sm p-3">
+                    <div class="card-body d-flex flex-column">
+                        <h2 class="h4 card-title fw-bold text-success">BANHO COMPLETO</h2>
+                        <p class="card-text">Banho higiênico e relaxante com produtos dermatologicamente testados para cães e gatos de todas as raças e portes, incluindo secagem, escovação e corte de unhas.</p>
+                        <ul class="list-unstyled mb-4">
+                            <li><strong>Valor:</strong> R$ 100,00</li>
+                            <li><strong>Modalidades:</strong> Tele-busca ou Entrega no Local (com agendamento)</li>
+                        </ul>
+                        <a href="agendamento.html" class="btn btn-success mt-auto">Agendar Banho</a>
+                    </div>
+                </div>
+            </div>
 
-            <section id="tosa">
-                <h4>TOSA - CACHORRO E GATO</h4>
-                <p><strong>Descrição:</strong> Tosamento de cachorros e gato, independente de raça e tamanho.</p>
-                <p>VALOR:<strong>R$125.00</strong></p>
-                <p>TELE-BUSCA:<strong>SIM</strong></p>
-            </section>
-
-            <section id="passeio">
-                <h4>PASSEIO - EXCLUSIVO CACHORRO</h4>
-                <p><strong>Descrição:</strong> Passeio ao ar livre com cachorros de todas às raças e tamanhos.</p>
-                <p>VALOR:<strong>R$70.00</strong></p>
-                <p>TELE-BUSCA:<strong>NÃO</strong></p>
-            </section>
-        </section>
+            <!-- Serviço 2: Tosa -->
+            <div class="col-md-6" id="tosa">
+                <div class="card card-pet h-100 shadow-sm p-3">
+                    <div class="card-body d-flex flex-column">
+                        <h2 class="h4 card-title fw-bold text-success">TOSA HIGIÊNICA E ESTÉTICA</h2>
+                        <p class="card-text">Tosa completa ou higiênica realizada por profissionais experientes para cachorros e gatos, independente de raça ou pelagem, priorizando o conforto do animal.</p>
+                        <ul class="list-unstyled mb-4">
+                            <li><strong>Valor:</strong> R$ 125,00</li>
+                            <li><strong>Modalidades:</strong> Tele-busca ou Entrega no Local (com agendamento)</li>
+                        </ul>
+                        <a href="agendamento.html" class="btn btn-success mt-auto">Agendar Tosa</a>
+                    </div>
+                </div>
+            </div>
+        </div>
     </main>
 
-    <hr>
-    <footer>
-        <h3>ACESSO A INFORMAÇÃO</h3>
-
-        <section>
-            <h4>CONTATOS E ENDEREÇO:</h4>
-            <p>Telefone: +55 (51) 99999-9999</p>
-            <p>Email: petshopdaana@pet.com</p>
-            <p>Endereço: Av. João Pessoa - Farroupilha, Porto Alegre - RS</p>
-        </section>
-
-        <section>
-            <h4>HORÁRIOS ATENDIMENTO:</h4>
-            <p>Segunda a sábado</p>
-            <p>07:00 horas as 21:00 horas</p>
-        </section>
-
-        <section>
-            <h4>SITE COM INTUITO EDUCATIVO:</h4>
-            <p>Desenvolvimento por André Andrade</p>
-        </section>
+    <footer class="py-4 mt-5">
+        <div class="container">
+            <h3 class="h5 mb-3 border-bottom pb-2">ACESSO À INFORMAÇÃO</h3>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <h4 class="h6">CONTATOS E ENDEREÇO:</h4>
+                    <p class="mb-1">Telefone: +55 (51) 99999-9999</p>
+                    <p class="mb-1">Email: petshopdaana@pet.com</p>
+                    <p class="mb-0">Endereço: Av. João Pessoa - Farroupilha, Porto Alegre - RS</p>
+                </div>
+                <div class="col-md-4">
+                    <h4 class="h6">HORÁRIOS DE ATENDIMENTO:</h4>
+                    <p class="mb-1">Segunda a sábado</p>
+                    <p class="mb-0">07:00 horas às 21:00 horas</p>
+                </div>
+                <div class="col-md-4">
+                    <h4 class="h6">SITE COM INTUITO EDUCATIVO:</h4>
+                    <p class="mb-0">Desenvolvido por André Andrade</p>
+                </div>
+            </div>
+        </div>
     </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
 </body>
 </html>
